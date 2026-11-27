@@ -93,8 +93,19 @@ jobs:
 
       - name: Build and push image to GitHub Container Registry
         id: build
-        if: ${{ steps.exists.outputs.hit == '' }}
+        if: ${{ steps.exists.outputs.miss != '' }}
         uses: $/.github/actions/image-build
         with:
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.exists.outputs.miss }}
+
+      - name: Debug
+        id: debug
+        run: |
+          echo "exists.hit $HIT"
+          echo "exists.miss $MISS"
+          echo "build.built $BUILT"
+        env:
+          HIT: ${{ steps.exists.outputs.hit }}
+          MISS: ${{ steps.exists.outputs.miss }}
+          BUILT: ${{ steps.build.outputs.built }}
