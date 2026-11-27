@@ -21,7 +21,7 @@ description: >
   and push the additional tags (to possibly another registry).
 
 inputs:
-  image:
+  source:
     description: >
       Existing image to tag (may be in other repository or registry).
     required: true
