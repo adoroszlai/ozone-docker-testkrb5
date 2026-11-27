@@ -23,7 +23,7 @@ description: >
 inputs:
   image-name:
     description: >
-      Name of the image without repository, e.g. gha-build-ubuntu_24
+      Name of the image without repository, e.g. ozone-testkrb5.
     required: true
   tag-pattern:
     description: >

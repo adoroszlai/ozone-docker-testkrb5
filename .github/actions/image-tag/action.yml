@@ -55,7 +55,7 @@ runs:
       run: |
         docker pull "$IMAGE"
       env:
-        IMAGE: ${{ inputs.image }}
+        IMAGE: ${{ inputs.source }}
 
     - name: Generate tags
       uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
@@ -80,6 +80,6 @@ runs:
         set -x
         for tag in ${DOCKER_METADATA_OUTPUT_TAGS}; do
           docker buildx imagetools create --tag "${tag}" "${IMAGE}"
-        fi
+        done
       env:
-        IMAGE: ${{ inputs.image }}
+        IMAGE: ${{ inputs.source }}
