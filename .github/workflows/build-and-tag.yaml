@@ -43,5 +43,6 @@ jobs:
         uses: $/.github/actions/image-tag
         with:
           source: ${{ needs.build.outputs.image-id }}
+          image-name: ozone-testkrb5
           patterns: |
             type=ref,event=tag

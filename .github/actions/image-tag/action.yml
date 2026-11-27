@@ -25,23 +25,33 @@ inputs:
     description: >
       Existing image to tag (may be in other repository or registry).
     required: true
+
+  image-name:
+    description: >
+      Image name, e.g. ozone.
+    required: true
+
   patterns:
     description: >
       Patterns for tags to add, one per line.
       See https://github.com/docker/metadata-action#tags-input
     required: true
-  repository:
+
+  owner:
     description: >
-      Image name in owner/image format, e.g. apache/ozone.
-    default: ${{ github.repository }}
+      Image owner, e.g. apache.
+    default: ${{ github.repository_owner }}
+
   registry:
     description: >
       Registry to push the image to.  For Docker Hub use docker.io.
     default: ghcr.io
+
   username:
     description: >
       Username for login to registry.
-    default: ${{ github.repository_owner }}
+    default: ${{ github.actor }}
+
   token:
     description: >
       Token to login to registry.
@@ -61,7 +71,7 @@ runs:
       uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
       with:
         images: |
-          ${{ inputs.registry }}/${{ inputs.repository }}
+          ${{ inputs.registry }}/${{ inputs.owner }}/${{ inputs.image-name }}
         tags: |
           ${{ inputs.patterns }}
         flavor: |
