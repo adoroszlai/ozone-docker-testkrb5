@@ -93,7 +93,7 @@ jobs:
 
       - name: Build and push image to GitHub Container Registry
         id: build
-        if: ${{ steps.exists.outputs.miss != '' }}
+        if: ${{ steps.exists.outputs.hit == '' }}
         uses: $/.github/actions/image-build
         with:
           platforms: linux/amd64,linux/arm64

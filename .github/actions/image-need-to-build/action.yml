@@ -34,8 +34,7 @@ outputs:
     description: >
       The image that was found to exist, if any, e.g. ghcr.io/apache/hadoop/gha-build-ubuntu_24:429bf2ee95ad823179d320aa2570f1ad2ef57ccd
       Empty if no image was found.
-    value: >
-      ${{ steps.by-sha.outputs.hit || steps.by-ctx.outputs.hit }}
+    value: ${{ steps.by-sha.outputs.hit || steps.by-ctx.outputs.hit }}
 
   miss:
     description: >
