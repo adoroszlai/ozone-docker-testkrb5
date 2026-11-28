@@ -40,7 +40,7 @@ jobs:
       packages: write
     steps:
       - name: Tag image
-        uses: $/.github/actions/image-tag
+        uses: $/.github/actions/image/tag
         with:
           source: ${{ needs.build.outputs.image-id }}
           image-name: ozone-testkrb5
