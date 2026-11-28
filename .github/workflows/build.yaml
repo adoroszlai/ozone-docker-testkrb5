@@ -33,7 +33,7 @@ on:
       - '**.md'
       # ignore .github except this workflow and actions
       - '.github/**'
-      - '!.github/actions'
+      - '!.github/actions/**'
       - '!.github/workflows/build.yaml'
   pull_request:
     types: [opened, ready_for_review, synchronize]
@@ -46,7 +46,7 @@ on:
       - '**.md'
       # ignore .github except this workflow and actions
       - '.github/**'
-      - '!.github/actions'
+      - '!.github/actions/**'
       - '!.github/workflows/build.yaml'
   workflow_call:
     outputs:
