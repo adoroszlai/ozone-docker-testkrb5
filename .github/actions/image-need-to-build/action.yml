@@ -34,14 +34,14 @@ outputs:
     description: >
       The image that was found to exist, if any, e.g. ghcr.io/apache/hadoop/gha-build-ubuntu_24:429bf2ee95ad823179d320aa2570f1ad2ef57ccd
       Empty if no image was found.
-    value: ${{ steps.by-sha.outputs.hit || steps.by-ctx.outputs.hit }}
+    value: ${{ steps.by-ctx.outputs.hit || steps.by-sha.outputs.hit }}
 
   miss:
     description: >
       The tags to add to the image if it needs to be built because it does not exist.
     value: |
-      ${{ steps.by-sha.outputs.miss }}
       ${{ steps.by-ctx.outputs.miss }}
+      ${{ steps.by-sha.outputs.miss }}
 
 runs:
   using: composite
@@ -51,22 +51,22 @@ runs:
       shell: bash
       run: |
         set -x
-        echo "sha=type=sha,prefix=sha-,format=long" >> $GITHUB_OUTPUT
         echo "ctx=type=raw,value=ctx-${CONTEXT_HASH}" >> $GITHUB_OUTPUT
+        echo "sha=type=sha,prefix=sha-,format=long" >> $GITHUB_OUTPUT
       env:
         CONTEXT_HASH: ${{ inputs.context-hash }}
 
-    - name: Check image by Git SHA
-      id: by-sha
-      uses: $/.github/actions/image-exists
-      with:
-        image-name: ${{ inputs.image-name }}
-        tag-pattern: ${{ steps.patterns.outputs.sha }}
-
     - name: Check image by Docker context hash
       id: by-ctx
-      if: ${{ steps.by-sha.outputs.image == '' }}
       uses: $/.github/actions/image-exists
       with:
         image-name: ${{ inputs.image-name }}
         tag-pattern: ${{ steps.patterns.outputs.ctx }}
+
+    - name: Check image by Git SHA
+      id: by-sha
+      if: ${{ steps.by-ctx.outputs.image == '' }}
+      uses: $/.github/actions/image-exists
+      with:
+        image-name: ${{ inputs.image-name }}
+        tag-pattern: ${{ steps.patterns.outputs.sha }}
