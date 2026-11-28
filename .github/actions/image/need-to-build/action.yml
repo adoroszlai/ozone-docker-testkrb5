@@ -75,7 +75,11 @@ runs:
       run: |
         set -x
         echo "hit=$hit" >> $GITHUB_OUTPUT
-        echo "miss=$miss" >> $GITHUB_OUTPUT
+        {
+          echo "miss<<EOF"
+          echo "$miss"
+          echo EOF
+        } >> $GITHUB_OUTPUT
       env:
         hit: ${{ steps.by-ctx.outputs.hit || steps.by-sha.outputs.hit }}
         miss: "${{ steps.by-ctx.outputs.miss }}\n${{ steps.by-sha.outputs.miss }}"
