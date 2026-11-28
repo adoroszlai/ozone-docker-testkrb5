@@ -53,7 +53,7 @@ runs:
         if [[ -n "${CONTEXT_HASH:-}" ]]; then
           echo "ctx=type=raw,value=ctx-${CONTEXT_HASH}" >> $GITHUB_OUTPUT
         fi
-        echo "sha=type=sha,prefix=sha-,format=long" >> $GITHUB_OUTPUT
+        echo "sha=type=sha,prefix=,format=long" >> $GITHUB_OUTPUT
       env:
         CONTEXT_HASH: ${{ inputs.context-hash }}
 
