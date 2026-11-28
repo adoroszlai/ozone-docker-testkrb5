@@ -59,7 +59,7 @@ outputs:
     description: >
       The first tag of the image that was built.
       e.g. ghcr.io/apache/hadoop/gha-build-ubuntu_24:429bf2ee95ad823179d320aa2570f1ad2ef57ccd
-    value: ${{ steps.build.outputs.tags[0] }}
+    value: ${{ steps.output.outputs.built }}
 
 runs:
   using: composite
@@ -89,3 +89,12 @@ runs:
         platforms: ${{ inputs.platforms }}
         push: ${{ inputs.push }}
         tags: ${{ inputs.tags }}
+
+    - name: Set outputs
+      id: output
+      shell: bash
+      run: |
+        set -x
+        echo "built=$built" >> $GITHUB_OUTPUT
+      env:
+        built: ${{ steps.build.outputs.tags[0] }}

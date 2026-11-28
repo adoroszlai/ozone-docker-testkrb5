@@ -40,12 +40,12 @@ outputs:
     description: >
       The image that was found to exist, if any, otherwise empty.
       e.g. ghcr.io/apache/hadoop/gha-build-ubuntu_24:429bf2ee95ad823179d320aa2570f1ad2ef57ccd
-    value: ${{ steps.exists.outputs.image || steps.apache-exists.outputs.image }}
+    value: ${{ steps.output.outputs.hit }}
 
   miss:
     description: >
       The tag to build if the image was not found, otherwise empty.
-    value: ${{ steps.tag.outputs.tags }}
+    value: ${{ steps.output.outputs.miss }}
 
 runs:
   using: composite
@@ -54,7 +54,6 @@ runs:
       id: validate
       shell: bash
       run: |
-        set -x
         if [[ $(echo $PATTERN | wc -w) != "1" ]]; then
           echo "Single pattern expected, got: $PATTERN" >&2
           exit 1
@@ -101,3 +100,14 @@ runs:
         if docker manifest inspect "$DOCKER_METADATA_OUTPUT_TAGS"; then
           echo "image=$DOCKER_METADATA_OUTPUT_TAGS" >> $GITHUB_OUTPUT
         fi
+
+    - name: Set outputs
+      id: output
+      shell: bash
+      run: |
+        set -x
+        echo "hit=$hit" >> $GITHUB_OUTPUT
+        echo "miss=$miss" >> $GITHUB_OUTPUT
+      env:
+        hit: ${{ steps.exists.outputs.image || steps.apache-exists.outputs.image }}
+        miss: ${{ steps.tag.outputs.tags }}
