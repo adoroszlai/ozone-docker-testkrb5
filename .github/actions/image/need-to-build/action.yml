@@ -26,8 +26,9 @@ inputs:
     required: true
   context-hash:
     description: >
-      Hash of Docker context (files which affect the image).
-    required: true
+      Optional hash of Docker context (files which affect the image), to look up existing image.
+      This is useful in monorepo where the same image may need to be used for later commits.
+    default: ''
 
 outputs:
   hit:
@@ -49,13 +50,16 @@ runs:
       shell: bash
       run: |
         set -x
-        echo "ctx=type=raw,value=ctx-${CONTEXT_HASH}" >> $GITHUB_OUTPUT
+        if [[ -n "${CONTEXT_HASH:-}" ]]; then
+          echo "ctx=type=raw,value=ctx-${CONTEXT_HASH}" >> $GITHUB_OUTPUT
+        fi
         echo "sha=type=sha,prefix=sha-,format=long" >> $GITHUB_OUTPUT
       env:
         CONTEXT_HASH: ${{ inputs.context-hash }}
 
     - name: Check image by Docker context hash
       id: by-ctx
+      if: ${{ inputs.context-hash != '' }}
       uses: $/.github/actions/image/exists
       with:
         image-name: ${{ inputs.image-name }}
@@ -77,9 +81,13 @@ runs:
         echo "hit=$hit" >> $GITHUB_OUTPUT
         {
           echo "miss<<EOF"
-          echo "$miss"
+          echo "$sha_miss"
+          if [[ -n "$ctx_miss" ]]; then
+            echo "$ctx_miss"
+          fi
           echo EOF
         } >> $GITHUB_OUTPUT
       env:
         hit: ${{ steps.by-ctx.outputs.hit || steps.by-sha.outputs.hit }}
-        miss: "${{ steps.by-ctx.outputs.miss }}\n${{ steps.by-sha.outputs.miss }}"
+        ctx_miss: ${{ steps.by-ctx.outputs.miss }}
+        sha_miss: ${{ steps.by-sha.outputs.miss }}

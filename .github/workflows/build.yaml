@@ -74,22 +74,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Calculate Docker context hash
-        id: context-hash
-        # TODO create GitHub action for computing the hash using .dockerignore
-        run: >
-          echo "value=${{ hashFiles(
-            'Dockerfile',
-            'kadm5.acl',
-            'krb5.conf'
-          ) }}" >> "$GITHUB_OUTPUT"
-
       - name: Check for existing image
         id: exists
         uses: $/.github/actions/image/need-to-build
         with:
           image-name: ozone-testkrb5
-          context-hash: ${{ steps.context-hash.outputs.value }}
 
       - name: Build and push image to GitHub Container Registry
         id: build
