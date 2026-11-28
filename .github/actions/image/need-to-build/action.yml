@@ -78,6 +78,4 @@ runs:
         echo "miss=$miss" >> $GITHUB_OUTPUT
       env:
         hit: ${{ steps.by-ctx.outputs.hit || steps.by-sha.outputs.hit }}
-        miss: |
-          ${{ steps.by-ctx.outputs.miss }}
-          ${{ steps.by-sha.outputs.miss }}
+        miss: "${{ steps.by-ctx.outputs.miss }}\n${{ steps.by-sha.outputs.miss }}"
